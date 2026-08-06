@@ -86,6 +86,12 @@ Luck decides *what*, strength decides *how big*. Kept separate on purpose.
 
 - **Single currency**, earned by selling caught fish. No premium/secondary currency
   — there's no monetization to gate, so no reason for a second currency.
+- Stored as **`BigInt`**, not a regular JS `number`. Regular numbers lose precision
+  past ~9 quadrillion (`Number.MAX_SAFE_INTEGER`); an idle economy that scales into
+  Qa/Qi/Sx-and-beyond territory needs exact whole-number math with no ceiling.
+  Currency is always a whole-number coin count, so `BigInt`'s lack of decimal support
+  isn't a loss. Display uses the standard idle-game abbreviation scale (K, M, B, T,
+  Qa, Qi, Sx, Sp, Oc, No, Dc, ...).
 
 ## Storefront (idle sell mechanic)
 
